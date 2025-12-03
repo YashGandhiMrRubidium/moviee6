@@ -34,7 +34,7 @@ const HomePage = () => {
         axios.get(`${API}/genres`),
         axios.get(`${API}/tv/trending`),
         axios.get(`${API}/tv/popular`),
-        axios.get(`${API}/anime/genres`)
+        axios.get(`${API}/anime/genre?genere=Action&page=1`)
       ]);
 
       setTrendingMovies(trending.data.results || []);
