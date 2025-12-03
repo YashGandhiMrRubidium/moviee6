@@ -1,53 +1,62 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import axios from 'axios';
+import HomePage from './pages/HomePage';
+import SearchPage from './pages/SearchPage';
+import FavoritesPage from './pages/FavoritesPage';
+import WatchlistPage from './pages/WatchlistPage';
+import MovieDetailModal from './components/MovieDetailModal';
+import BottomNav from './components/BottomNav';
+import { Toaster } from './components/ui/sonner';
+import '@/App.css';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+export const API = `${BACKEND_URL}/api`;
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Generate a simple user ID for demo purposes
+const getUserId = () => {
+  let userId = localStorage.getItem('movie_user_id');
+  if (!userId) {
+    userId = 'user_' + Math.random().toString(36).substr(2, 9);
+    localStorage.setItem('movie_user_id', userId);
+  }
+  return userId;
+};
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+export const USER_ID = getUserId();
+
+function AppContent() {
+  const [selectedMovie, setSelectedMovie] = useState(null);
+  const location = useLocation();
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="app-container">
+      <Routes>
+        <Route path="/" element={<HomePage onMovieClick={setSelectedMovie} />} />
+        <Route path="/search" element={<SearchPage onMovieClick={setSelectedMovie} />} />
+        <Route path="/favorites" element={<FavoritesPage onMovieClick={setSelectedMovie} />} />
+        <Route path="/watchlist" element={<WatchlistPage onMovieClick={setSelectedMovie} />} />
+      </Routes>
+      
+      <BottomNav />
+      
+      {selectedMovie && (
+        <MovieDetailModal
+          movieId={selectedMovie}
+          onClose={() => setSelectedMovie(null)}
+        />
+      )}
+      
+      <Toaster position="top-center" richColors />
     </div>
   );
-};
+}
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
 
