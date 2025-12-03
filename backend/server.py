@@ -527,6 +527,66 @@ async def get_online_count():
 # Include the router in the main app
 app.include_router(api_router)
 
+# Anime API Routes (FireAnime API)
+FIREANIME_BASE_URL = "https://fireani.me/api"
+
+@api_router.get("/anime/sliders")
+async def get_anime_sliders():
+    """Get featured anime from sliders endpoint"""
+    async with httpx.AsyncClient() as client:
+        response = await client.get(f"{FIREANIME_BASE_URL}/sliders")
+        return response.json()
+
+@api_router.get("/anime/search")
+async def search_anime(q: str):
+    """Search anime by title or keyword"""
+    if not q:
+        raise HTTPException(status_code=400, detail="Query parameter 'q' is required")
+    
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{FIREANIME_BASE_URL}/anime/search",
+            params={"q": q}
+        )
+        return response.json()
+
+@api_router.get("/anime/genres")
+async def get_anime_genres():
+    """Get all anime organized by genre"""
+    async with httpx.AsyncClient() as client:
+        response = await client.get(f"{FIREANIME_BASE_URL}/genres")
+        return response.json()
+
+@api_router.get("/anime/genre")
+async def get_anime_by_genre(genere: str, page: int = 1):
+    """Get anime filtered by specific genre"""
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{FIREANIME_BASE_URL}/animes/genre",
+            params={"genere": genere, "page": page}
+        )
+        return response.json()
+
+@api_router.get("/anime/calendars")
+async def get_anime_calendars():
+    """Get upcoming anime episode release schedule"""
+    async with httpx.AsyncClient() as client:
+        response = await client.get(f"{FIREANIME_BASE_URL}/calendars")
+        return response.json()
+
+@api_router.get("/anime/details")
+async def get_anime_details(slug: str):
+    """Get detailed information about a specific anime"""
+    if not slug:
+        raise HTTPException(status_code=400, detail="Query parameter 'slug' is required")
+    
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{FIREANIME_BASE_URL}/anime",
+            params={"slug": slug}
+        )
+        return response.json()
+
 # WebSocket endpoint for live users
 @app.websocket("/ws/users/{user_id}")
 async def websocket_endpoint(websocket: WebSocket, user_id: str):
