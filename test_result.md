@@ -302,11 +302,11 @@ frontend:
 
   - task: "MovieCard Anime Support"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/src/components/MovieCard.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
@@ -314,6 +314,9 @@ frontend:
       - working: "NA"
         agent: "main"
         comment: "Frontend service now running. MovieCard anime support ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "MovieCard anime support working correctly. Anime posters loading from FireAnime CDN (https://fireani.me/img/posters/). UI styling identical to movie cards. _is_anime flag properly handled for poster URL transformation."
 
   - task: "HomePage Anime Integration"
     implemented: true
