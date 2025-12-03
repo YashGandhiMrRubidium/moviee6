@@ -199,6 +199,15 @@ const MovieDetailPage = () => {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => navigate(`/watch/movie/${id}`)}
+              className="glass-effect px-6 py-3 rounded-full flex items-center gap-2 bg-white/20 hover:bg-white/30 transition-all duration-300"
+              data-testid="watch-button"
+            >
+              <PlayCircle size={20} />
+              <span>Watch Now</span>
+            </button>
+            
             {selectedTrailer && (
               <button
                 onClick={() => setShowTrailer(!showTrailer)}
