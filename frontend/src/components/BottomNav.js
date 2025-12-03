@@ -8,6 +8,7 @@ const BottomNav = () => {
 
   const navItems = [
     { path: '/', icon: Home, label: 'Home' },
+    { path: '/tv-shows', icon: Tv, label: 'TV Shows' },
     { path: '/search', icon: Search, label: 'Search' },
     { path: '/favorites', icon: Heart, label: 'Favorites' },
     { path: '/watchlist', icon: Bookmark, label: 'Watchlist' },
