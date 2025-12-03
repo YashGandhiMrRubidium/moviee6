@@ -56,14 +56,26 @@ const Header = () => {
           </form>
         </div>
 
-        {/* Mobile Search Button */}
-        <button
-          onClick={toggleSearch}
-          className="md:hidden glass-effect p-2.5 rounded-full hover:bg-white/10 transition-all duration-300"
-          data-testid="mobile-search-toggle"
-        >
-          {showSearch ? <X size={20} /> : <Search size={20} />}
-        </button>
+        {/* Live Users Counter & Mobile Search */}
+        <div className="flex items-center gap-3">
+          {/* Live Users Counter */}
+          <div 
+            className="glass-effect px-3 py-2 rounded-full flex items-center gap-2"
+            data-testid="live-users-counter"
+          >
+            <Users size={18} className={isConnected ? 'text-green-400' : 'text-gray-400'} />
+            <span className="text-sm font-semibold">{onlineCount}</span>
+          </div>
+
+          {/* Mobile Search Button */}
+          <button
+            onClick={toggleSearch}
+            className="md:hidden glass-effect p-2.5 rounded-full hover:bg-white/10 transition-all duration-300"
+            data-testid="mobile-search-toggle"
+          >
+            {showSearch ? <X size={20} /> : <Search size={20} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Search Dropdown */}
