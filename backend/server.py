@@ -327,6 +327,203 @@ async def check_watchlist(user_id: str, movie_id: int):
     
     return {"in_watchlist": exists is not None}
 
+# TV Show TMDB API Routes
+@api_router.get("/tv/trending")
+async def get_trending_tv(page: int = 1):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/trending/tv/week",
+            params={"api_key": TMDB_API_KEY, "page": page}
+        )
+        return response.json()
+
+@api_router.get("/tv/popular")
+async def get_popular_tv(page: int = 1):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/tv/popular",
+            params={"api_key": TMDB_API_KEY, "page": page}
+        )
+        return response.json()
+
+@api_router.get("/tv/top-rated")
+async def get_top_rated_tv(page: int = 1):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/tv/top_rated",
+            params={"api_key": TMDB_API_KEY, "page": page}
+        )
+        return response.json()
+
+@api_router.get("/tv/on-the-air")
+async def get_on_the_air_tv(page: int = 1):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/tv/on_the_air",
+            params={"api_key": TMDB_API_KEY, "page": page}
+        )
+        return response.json()
+
+@api_router.get("/tv/airing-today")
+async def get_airing_today_tv(page: int = 1):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/tv/airing_today",
+            params={"api_key": TMDB_API_KEY, "page": page}
+        )
+        return response.json()
+
+@api_router.get("/tv/search")
+async def search_tv(query: str, page: int = 1):
+    if not query:
+        raise HTTPException(status_code=400, detail="Query parameter is required")
+    
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/search/tv",
+            params={"api_key": TMDB_API_KEY, "query": query, "page": page}
+        )
+        return response.json()
+
+@api_router.get("/tv/{tv_id}")
+async def get_tv_details(tv_id: int):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/tv/{tv_id}",
+            params={"api_key": TMDB_API_KEY, "append_to_response": "credits,videos,similar"}
+        )
+        return response.json()
+
+@api_router.get("/tv/{tv_id}/season/{season_number}")
+async def get_season_details(tv_id: int, season_number: int):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/tv/{tv_id}/season/{season_number}",
+            params={"api_key": TMDB_API_KEY}
+        )
+        return response.json()
+
+@api_router.get("/tv/{tv_id}/season/{season_number}/episode/{episode_number}")
+async def get_episode_details(tv_id: int, season_number: int, episode_number: int):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/tv/{tv_id}/season/{season_number}/episode/{episode_number}",
+            params={"api_key": TMDB_API_KEY}
+        )
+        return response.json()
+
+@api_router.get("/tv/genre/{genre_id}")
+async def get_tv_by_genre(genre_id: int, page: int = 1):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            f"{TMDB_BASE_URL}/discover/tv",
+            params={"api_key": TMDB_API_KEY, "with_genres": genre_id, "page": page, "sort_by": "popularity.desc"}
+        )
+        return response.json()
+
+# TV Show Favorites Routes
+@api_router.post("/tv/favorites", response_model=TVShowFavorite)
+async def add_tv_favorite(input: TVShowFavoriteCreate):
+    existing = await db.tv_favorites.find_one({
+        "user_id": input.user_id,
+        "tv_id": input.tv_id
+    }, {"_id": 0})
+    
+    if existing:
+        return existing
+    
+    favorite_obj = TVShowFavorite(**input.model_dump())
+    doc = favorite_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+    
+    await db.tv_favorites.insert_one(doc)
+    return favorite_obj
+
+@api_router.delete("/tv/favorites/{user_id}/{tv_id}")
+async def remove_tv_favorite(user_id: str, tv_id: int):
+    result = await db.tv_favorites.delete_one({
+        "user_id": user_id,
+        "tv_id": tv_id
+    })
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Favorite not found")
+    
+    return {"message": "Favorite removed"}
+
+@api_router.get("/tv/favorites/{user_id}", response_model=List[TVShowFavorite])
+async def get_tv_favorites(user_id: str):
+    favorites = await db.tv_favorites.find({"user_id": user_id}, {"_id": 0}).to_list(1000)
+    
+    for fav in favorites:
+        if isinstance(fav['timestamp'], str):
+            fav['timestamp'] = datetime.fromisoformat(fav['timestamp'])
+    
+    return favorites
+
+@api_router.get("/tv/favorites/{user_id}/check/{tv_id}")
+async def check_tv_favorite(user_id: str, tv_id: int):
+    exists = await db.tv_favorites.find_one({
+        "user_id": user_id,
+        "tv_id": tv_id
+    })
+    
+    return {"is_favorite": exists is not None}
+
+# TV Show Watchlist Routes
+@api_router.post("/tv/watchlist", response_model=TVShowWatchlist)
+async def add_to_tv_watchlist(input: TVShowWatchlistCreate):
+    existing = await db.tv_watchlist.find_one({
+        "user_id": input.user_id,
+        "tv_id": input.tv_id
+    }, {"_id": 0})
+    
+    if existing:
+        return existing
+    
+    watchlist_obj = TVShowWatchlist(**input.model_dump())
+    doc = watchlist_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+    
+    await db.tv_watchlist.insert_one(doc)
+    return watchlist_obj
+
+@api_router.delete("/tv/watchlist/{user_id}/{tv_id}")
+async def remove_from_tv_watchlist(user_id: str, tv_id: int):
+    result = await db.tv_watchlist.delete_one({
+        "user_id": user_id,
+        "tv_id": tv_id
+    })
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Watchlist item not found")
+    
+    return {"message": "Removed from watchlist"}
+
+@api_router.get("/tv/watchlist/{user_id}", response_model=List[TVShowWatchlist])
+async def get_tv_watchlist(user_id: str):
+    watchlist = await db.tv_watchlist.find({"user_id": user_id}, {"_id": 0}).to_list(1000)
+    
+    for item in watchlist:
+        if isinstance(item['timestamp'], str):
+            item['timestamp'] = datetime.fromisoformat(item['timestamp'])
+    
+    return watchlist
+
+@api_router.get("/tv/watchlist/{user_id}/check/{tv_id}")
+async def check_tv_watchlist(user_id: str, tv_id: int):
+    exists = await db.tv_watchlist.find_one({
+        "user_id": user_id,
+        "tv_id": tv_id
+    })
+    
+    return {"in_watchlist": exists is not None}
+
+# Live Users Counter
+@api_router.get("/users/online-count")
+async def get_online_count():
+    return {"count": manager.get_online_count()}
+
 # Include the router in the main app
 app.include_router(api_router)
 
