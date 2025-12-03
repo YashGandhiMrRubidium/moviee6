@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { API } from '../App';
 import MovieCard from '../components/MovieCard';
+import TVShowCard from '../components/TVShowCard';
 import { Input } from '../components/ui/input';
 import { Search, X } from 'lucide-react';
 import { Skeleton } from '../components/ui/skeleton';
