@@ -60,6 +60,88 @@ class WatchlistCreate(BaseModel):
     movie_id: int
     movie_data: dict
 
+# TV Show Models
+class TVShowFavorite(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    tv_id: int
+    tv_data: dict
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class TVShowFavoriteCreate(BaseModel):
+    user_id: str
+    tv_id: int
+    tv_data: dict
+
+class TVShowWatchlist(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    tv_id: int
+    tv_data: dict
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class TVShowWatchlistCreate(BaseModel):
+    user_id: str
+    tv_id: int
+    tv_data: dict
+
+# Live Users Tracking
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: Dict[str, WebSocket] = {}
+        self.user_last_seen: Dict[str, datetime] = {}
+        
+    async def connect(self, websocket: WebSocket, user_id: str):
+        await websocket.accept()
+        self.active_connections[user_id] = websocket
+        self.user_last_seen[user_id] = datetime.now(timezone.utc)
+        
+    def disconnect(self, user_id: str):
+        if user_id in self.active_connections:
+            del self.active_connections[user_id]
+        if user_id in self.user_last_seen:
+            del self.user_last_seen[user_id]
+            
+    async def send_count(self):
+        count = self.get_online_count()
+        message = json.dumps({"type": "user_count", "count": count})
+        disconnected = []
+        for user_id, connection in self.active_connections.items():
+            try:
+                await connection.send_text(message)
+            except:
+                disconnected.append(user_id)
+        
+        for user_id in disconnected:
+            self.disconnect(user_id)
+    
+    def update_activity(self, user_id: str):
+        self.user_last_seen[user_id] = datetime.now(timezone.utc)
+        
+    def get_online_count(self) -> int:
+        now = datetime.now(timezone.utc)
+        # Count users active in the last 1 minute
+        online_users = sum(
+            1 for last_seen in self.user_last_seen.values()
+            if (now - last_seen).total_seconds() < 60
+        )
+        return online_users
+    
+    def cleanup_inactive_users(self):
+        now = datetime.now(timezone.utc)
+        inactive = [
+            user_id for user_id, last_seen in self.user_last_seen.items()
+            if (now - last_seen).total_seconds() >= 120  # Remove after 2 minutes
+        ]
+        for user_id in inactive:
+            self.disconnect(user_id)
+
+manager = ConnectionManager()
+
 # TMDB API Routes
 @api_router.get("/movies/trending")
 async def get_trending_movies(page: int = 1):
