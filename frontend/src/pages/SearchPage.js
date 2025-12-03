@@ -23,7 +23,7 @@ const SearchPage = () => {
 
   useEffect(() => {
     if (initialQuery) {
-      searchMovies(1, initialQuery);
+      searchContent(1, initialQuery);
     }
   }, [initialQuery]);
 
