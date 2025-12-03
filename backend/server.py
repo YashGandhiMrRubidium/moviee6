@@ -524,9 +524,6 @@ async def check_tv_watchlist(user_id: str, tv_id: int):
 async def get_online_count():
     return {"count": manager.get_online_count()}
 
-# Include the router in the main app
-app.include_router(api_router)
-
 # Anime API Routes (FireAnime API)
 FIREANIME_BASE_URL = "https://fireani.me/api"
 
@@ -586,6 +583,9 @@ async def get_anime_details(slug: str):
             params={"slug": slug}
         )
         return response.json()
+
+# Include the router in the main app
+app.include_router(api_router)
 
 # WebSocket endpoint for live users
 @app.websocket("/ws/users/{user_id}")
