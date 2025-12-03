@@ -21,23 +21,18 @@ const AnimeSection = ({ title, animes, loading }) => {
 
   // Transform anime data to match MovieCard expected format
   const transformAnimeToMovie = (anime) => {
-    // Handle poster path - if it starts with http, use as is, otherwise prepend the base URL
-    let posterPath = null;
-    if (anime.poster) {
-      posterPath = anime.poster.startsWith('http') 
-        ? anime.poster 
-        : `https://fireani.me/img/posters/${anime.poster}`;
-    }
-    
     return {
       id: anime.id,
       title: anime.title,
-      poster_path: posterPath,
+      // Store full URL in a custom property
+      _anime_poster: anime.poster ? `https://fireani.me/img/posters/${anime.poster}` : null,
+      poster_path: anime.poster, // Keep original for fallback
       vote_average: anime.vote_avg || 0,
       overview: anime.desc || anime.description || 'No description available',
       release_date: anime.start ? `${anime.start}-01-01` : null,
       // Store original anime data for potential detail page navigation
-      _anime_slug: anime.slug
+      _anime_slug: anime.slug,
+      _is_anime: true
     };
   };
 
