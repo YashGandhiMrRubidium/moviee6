@@ -344,9 +344,10 @@ metadata:
 
 test_plan:
   current_focus:
-    - "WebSocket Live Users Counter"
-    - "Watch Movie Page"
-    - "Watch TV Show Page"
+    - "Anime API Endpoints (FireAnime)"
+    - "Anime Section Component"
+    - "MovieCard Anime Support"
+    - "HomePage Anime Integration"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
