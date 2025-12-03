@@ -276,6 +276,42 @@ frontend:
         agent: "main"
         comment: "Integrated trending and popular TV shows into home page alongside movies"
 
+  - task: "Anime Section Component"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/AnimeSection.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Created AnimeSection component that reuses MovieCard with data transformation for FireAnime API format. Handles poster URLs from FireAnime CDN."
+
+  - task: "MovieCard Anime Support"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/MovieCard.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Extended MovieCard to support anime posters with _is_anime flag. Maintains exact same UI/design for both movies and anime."
+
+  - task: "HomePage Anime Integration"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/pages/HomePage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Added Anime section to HomePage after TV Shows sections. Fetches Action genre anime from FireAnime API."
+
   - task: "Search Page TV Show Support"
     implemented: true
     working: true
