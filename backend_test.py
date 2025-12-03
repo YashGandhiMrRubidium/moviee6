@@ -184,6 +184,70 @@ class MovieAPITester:
         if success and not response.get('in_watchlist'):
             print("   ✅ Correctly shows not in watchlist after removal")
 
+    def test_anime_endpoints(self):
+        """Test anime API endpoints (FireAnime API)"""
+        print("\n" + "="*50)
+        print("TESTING ANIME ENDPOINTS (FIREANIME API)")
+        print("="*50)
+        
+        # Test anime sliders (featured anime)
+        success, response = self.run_test("Anime Sliders", "GET", "anime/sliders", 200)
+        if success:
+            if isinstance(response, dict) and 'data' in response:
+                print(f"   ✅ Sliders data structure correct")
+            elif isinstance(response, list):
+                print(f"   ✅ Sliders returned {len(response)} items")
+        
+        # Test anime search
+        success, response = self.run_test("Anime Search", "GET", "anime/search", 200, params={"q": "naruto"})
+        if success:
+            if isinstance(response, dict) and 'data' in response:
+                print(f"   ✅ Search data structure correct")
+            elif isinstance(response, list):
+                print(f"   ✅ Search returned {len(response)} results")
+        
+        # Test anime search without query (should fail)
+        self.run_test("Anime Search (No Query)", "GET", "anime/search", 400)
+        
+        # Test anime genres
+        success, response = self.run_test("Anime Genres", "GET", "anime/genres", 200)
+        if success:
+            if isinstance(response, dict) and 'data' in response:
+                print(f"   ✅ Genres data structure correct")
+            elif isinstance(response, list):
+                print(f"   ✅ Genres returned {len(response)} categories")
+        
+        # Test anime by genre (Action)
+        success, response = self.run_test("Anime by Genre (Action)", "GET", "anime/genre", 200, params={"genere": "Action", "page": 1})
+        if success:
+            if isinstance(response, dict):
+                if 'data' in response:
+                    print(f"   ✅ Genre data structure correct")
+                elif 'results' in response:
+                    print(f"   ✅ Genre returned {len(response.get('results', []))} anime")
+            elif isinstance(response, list):
+                print(f"   ✅ Genre returned {len(response)} anime")
+        
+        # Test anime calendars
+        success, response = self.run_test("Anime Calendars", "GET", "anime/calendars", 200)
+        if success:
+            if isinstance(response, dict) and 'data' in response:
+                print(f"   ✅ Calendars data structure correct")
+            elif isinstance(response, list):
+                print(f"   ✅ Calendars returned {len(response)} items")
+        
+        # Test anime details
+        success, response = self.run_test("Anime Details", "GET", "anime/details", 200, params={"slug": "naruto-shippuden"})
+        if success:
+            if isinstance(response, dict):
+                if 'data' in response:
+                    print(f"   ✅ Details data structure correct")
+                elif 'id' in response or 'title' in response:
+                    print(f"   ✅ Details returned anime information")
+        
+        # Test anime details without slug (should fail)
+        self.run_test("Anime Details (No Slug)", "GET", "anime/details", 400)
+
 def main():
     print("🎬 CINEVIBE MOVIE API TESTING")
     print("="*60)
