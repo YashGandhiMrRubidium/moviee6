@@ -1,95 +1,67 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import { API } from '../App';
-import MovieCard from './MovieCard';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
-import { ScrollArea } from './ui/scroll-area';
-import { Skeleton } from './ui/skeleton';
+import React, { useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const GenreSection = ({ genres, onMovieClick }) => {
-  const [selectedGenre, setSelectedGenre] = useState(null);
-  const [genreMovies, setGenreMovies] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+const GenreSection = ({ genres }) => {
+  const scrollContainerRef = useRef(null);
+  const navigate = useNavigate();
 
-  const fetchGenreMovies = async (genreId, genreName) => {
-    setLoading(true);
-    setSelectedGenre(genreName);
-    setIsOpen(true);
-    
-    try {
-      const response = await axios.get(`${API}/movies/genre/${genreId}`);
-      setGenreMovies(response.data.results || []);
-    } catch (error) {
-      console.error('Error fetching genre movies:', error);
+  const scroll = (direction) => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 300;
+      const newScrollLeft = scrollContainerRef.current.scrollLeft + (direction === 'left' ? -scrollAmount : scrollAmount);
+      scrollContainerRef.current.scrollTo({
+        left: newScrollLeft,
+        behavior: 'smooth'
+      });
     }
-    setLoading(false);
   };
 
-  const closeDialog = () => {
-    setIsOpen(false);
-    setTimeout(() => {
-      setSelectedGenre(null);
-      setGenreMovies([]);
-    }, 200);
+  const handleGenreClick = (genreId, genreName) => {
+    navigate(`/genre/${genreId}?name=${encodeURIComponent(genreName)}`);
   };
 
   return (
-    <>
-      <div className="px-4 py-6">
-        <h2 className="text-xl sm:text-2xl font-bold text-white mb-4" style={{ fontFamily: 'Space Mono, monospace' }}>
+    <div className="px-4 py-6">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-white" style={{ fontFamily: 'Space Mono, monospace' }}>
           GENRES
         </h2>
-        <div className="flex flex-wrap gap-3">
-          {genres.map((genre) => (
-            <button
-              key={genre.id}
-              onClick={() => fetchGenreMovies(genre.id, genre.name)}
-              className="glass-effect px-6 py-2.5 rounded-full text-sm text-white hover:bg-white/10 transition-all duration-300 border border-white/20"
-              data-testid={`genre-button-${genre.name.toLowerCase()}`}
-            >
-              {genre.name}
-            </button>
-          ))}
+        <div className="flex gap-2">
+          <button
+            onClick={() => scroll('left')}
+            className="p-2 rounded-full glass-effect hover:bg-white/10 transition-all duration-300"
+            data-testid="genre-scroll-left"
+          >
+            <ChevronLeft size={20} className="text-white" />
+          </button>
+          <button
+            onClick={() => scroll('right')}
+            className="p-2 rounded-full glass-effect hover:bg-white/10 transition-all duration-300"
+            data-testid="genre-scroll-right"
+          >
+            <ChevronRight size={20} className="text-white" />
+          </button>
         </div>
       </div>
-
-      <Dialog open={isOpen} onOpenChange={closeDialog}>
-        <DialogContent className="bg-black border-white/20 text-white max-w-6xl max-h-[90vh]">
-          <DialogHeader>
-            <DialogTitle className="text-2xl font-bold" style={{ fontFamily: 'Space Mono, monospace' }}>
-              {selectedGenre}
-            </DialogTitle>
-          </DialogHeader>
-          <ScrollArea className="h-[70vh] pr-4">
-            {loading ? (
-              <div className="movie-grid">
-                {[...Array(12)].map((_, i) => (
-                  <div key={i}>
-                    <Skeleton className="w-full aspect-[2/3] rounded-lg bg-white/5" />
-                    <Skeleton className="w-3/4 h-4 mt-2 bg-white/5" />
-                    <Skeleton className="w-1/2 h-3 mt-2 bg-white/5" />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="movie-grid">
-                {genreMovies.map((movie) => (
-                  <MovieCard
-                    key={movie.id}
-                    movie={movie}
-                    onClick={() => {
-                      closeDialog();
-                      onMovieClick(movie.id);
-                    }}
-                  />
-                ))}
-              </div>
-            )}
-          </ScrollArea>
-        </DialogContent>
-      </Dialog>
-    </>
+      
+      <div
+        ref={scrollContainerRef}
+        className="flex gap-3 overflow-x-auto scrollbar-hide pb-2"
+        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      >
+        {genres.map((genre) => (
+          <button
+            key={genre.id}
+            onClick={() => handleGenreClick(genre.id, genre.name)}
+            className="glass-effect px-6 py-2.5 rounded-full text-sm text-white hover:bg-white/10 transition-all duration-300 border border-white/20 whitespace-nowrap flex-shrink-0"
+            data-testid={`genre-button-${genre.name.toLowerCase()}`}
+          >
+            {genre.name}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 };
 

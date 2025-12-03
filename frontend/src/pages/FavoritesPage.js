@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { API, USER_ID } from '../App';
 import MovieCard from '../components/MovieCard';
 import { Heart } from 'lucide-react';
 import { Skeleton } from '../components/ui/skeleton';
 
-const FavoritesPage = ({ onMovieClick }) => {
+const FavoritesPage = () => {
+  const navigate = useNavigate();
   const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -25,7 +27,7 @@ const FavoritesPage = ({ onMovieClick }) => {
   };
 
   return (
-    <div className="min-h-screen bg-black pb-20 px-4 pt-6">
+    <div className="min-h-screen bg-black pb-20 px-4 pt-24">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8 animate-fade-in">
@@ -58,7 +60,7 @@ const FavoritesPage = ({ onMovieClick }) => {
               >
                 <MovieCard 
                   movie={fav.movie_data} 
-                  onClick={() => onMovieClick(fav.movie_id)}
+                  onClick={() => navigate(`/movie/${fav.movie_id}`)}
                 />
               </div>
             ))}

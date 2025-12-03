@@ -1,10 +1,12 @@
 import React, { useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import MovieCard from './MovieCard';
 import { Skeleton } from './ui/skeleton';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const MovieSection = ({ title, movies, loading, onMovieClick }) => {
+const MovieSection = ({ title, movies, loading }) => {
   const scrollContainerRef = useRef(null);
+  const navigate = useNavigate();
 
   const scroll = (direction) => {
     if (scrollContainerRef.current) {
@@ -57,7 +59,7 @@ const MovieSection = ({ title, movies, loading, onMovieClick }) => {
         ) : (
           movies.map((movie) => (
             <div key={movie.id} className="flex-shrink-0 w-[160px] sm:w-[180px]">
-              <MovieCard movie={movie} onClick={() => onMovieClick(movie.id)} />
+              <MovieCard movie={movie} onClick={() => navigate(`/movie/${movie.id}`)} />
             </div>
           ))
         )}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { API } from '../App';
 import MovieCard from '../components/MovieCard';
@@ -6,8 +7,11 @@ import { Input } from '../components/ui/input';
 import { Search, X } from 'lucide-react';
 import { Skeleton } from '../components/ui/skeleton';
 
-const SearchPage = ({ onMovieClick }) => {
-  const [query, setQuery] = useState('');
+const SearchPage = () => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get('q') || '';
+  const [query, setQuery] = useState(initialQuery);
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
@@ -15,14 +19,20 @@ const SearchPage = ({ onMovieClick }) => {
   const searchTimeoutRef = useRef(null);
 
   useEffect(() => {
-    if (query.trim()) {
+    if (initialQuery) {
+      searchMovies(1, initialQuery);
+    }
+  }, [initialQuery]);
+
+  useEffect(() => {
+    if (query.trim() && query !== initialQuery) {
       if (searchTimeoutRef.current) {
         clearTimeout(searchTimeoutRef.current);
       }
       searchTimeoutRef.current = setTimeout(() => {
-        searchMovies(1);
+        searchMovies(1, query);
       }, 500);
-    } else {
+    } else if (!query.trim()) {
       setMovies([]);
       setHasMore(false);
     }
@@ -34,13 +44,13 @@ const SearchPage = ({ onMovieClick }) => {
     };
   }, [query]);
 
-  const searchMovies = async (pageNum) => {
-    if (!query.trim()) return;
+  const searchMovies = async (pageNum, searchQuery) => {
+    if (!searchQuery.trim()) return;
 
     setLoading(true);
     try {
       const response = await axios.get(`${API}/movies/search`, {
-        params: { query, page: pageNum }
+        params: { query: searchQuery, page: pageNum }
       });
       
       const newMovies = response.data.results || [];
@@ -60,12 +70,12 @@ const SearchPage = ({ onMovieClick }) => {
 
   const loadMore = () => {
     if (!loading && hasMore) {
-      searchMovies(page + 1);
+      searchMovies(page + 1, query);
     }
   };
 
   return (
-    <div className="min-h-screen bg-black pb-20 px-4 pt-6">
+    <div className="min-h-screen bg-black pb-20 px-4 pt-24">
       <div className="max-w-7xl mx-auto">
         {/* Search Header */}
         <div className="mb-8 animate-fade-in">
@@ -119,7 +129,7 @@ const SearchPage = ({ onMovieClick }) => {
                   className="animate-fade-in"
                   style={{ animationDelay: `${(index % 12) * 0.05}s` }}
                 >
-                  <MovieCard movie={movie} onClick={() => onMovieClick(movie.id)} />
+                  <MovieCard movie={movie} onClick={() => navigate(`/movie/${movie.id}`)} />
                 </div>
               ))}
             </div>

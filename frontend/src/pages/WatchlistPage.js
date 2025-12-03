@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { API, USER_ID } from '../App';
 import MovieCard from '../components/MovieCard';
 import { Bookmark } from 'lucide-react';
 import { Skeleton } from '../components/ui/skeleton';
 
-const WatchlistPage = ({ onMovieClick }) => {
+const WatchlistPage = () => {
+  const navigate = useNavigate();
   const [watchlist, setWatchlist] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -25,7 +27,7 @@ const WatchlistPage = ({ onMovieClick }) => {
   };
 
   return (
-    <div className="min-h-screen bg-black pb-20 px-4 pt-6">
+    <div className="min-h-screen bg-black pb-20 px-4 pt-24">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8 animate-fade-in">
@@ -58,7 +60,7 @@ const WatchlistPage = ({ onMovieClick }) => {
               >
                 <MovieCard 
                   movie={item.movie_data} 
-                  onClick={() => onMovieClick(item.movie_id)}
+                  onClick={() => navigate(`/movie/${item.movie_id}`)}
                 />
               </div>
             ))}

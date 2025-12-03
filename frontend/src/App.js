@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
-import axios from 'axios';
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
 import HomePage from './pages/HomePage';
 import SearchPage from './pages/SearchPage';
 import FavoritesPage from './pages/FavoritesPage';
 import WatchlistPage from './pages/WatchlistPage';
-import MovieDetailModal from './components/MovieDetailModal';
+import MovieDetailPage from './pages/MovieDetailPage';
+import GenrePage from './pages/GenrePage';
 import BottomNav from './components/BottomNav';
 import { Toaster } from './components/ui/sonner';
 import '@/App.css';
@@ -13,7 +14,6 @@ import '@/App.css';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND_URL}/api`;
 
-// Generate a simple user ID for demo purposes
 const getUserId = () => {
   let userId = localStorage.getItem('movie_user_id');
   if (!userId) {
@@ -25,37 +25,25 @@ const getUserId = () => {
 
 export const USER_ID = getUserId();
 
-function AppContent() {
-  const [selectedMovie, setSelectedMovie] = useState(null);
-  const location = useLocation();
-
-  return (
-    <div className="app-container">
-      <Routes>
-        <Route path="/" element={<HomePage onMovieClick={setSelectedMovie} />} />
-        <Route path="/search" element={<SearchPage onMovieClick={setSelectedMovie} />} />
-        <Route path="/favorites" element={<FavoritesPage onMovieClick={setSelectedMovie} />} />
-        <Route path="/watchlist" element={<WatchlistPage onMovieClick={setSelectedMovie} />} />
-      </Routes>
-      
-      <BottomNav />
-      
-      {selectedMovie && (
-        <MovieDetailModal
-          movieId={selectedMovie}
-          onClose={() => setSelectedMovie(null)}
-        />
-      )}
-      
-      <Toaster position="top-center" richColors />
-    </div>
-  );
-}
-
 function App() {
   return (
     <BrowserRouter>
-      <AppContent />
+      <div className="app-container">
+        <Header />
+        
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/watchlist" element={<WatchlistPage />} />
+          <Route path="/movie/:id" element={<MovieDetailPage />} />
+          <Route path="/genre/:id" element={<GenrePage />} />
+        </Routes>
+        
+        <BottomNav />
+        
+        <Toaster position="top-center" richColors />
+      </div>
     </BrowserRouter>
   );
 }
