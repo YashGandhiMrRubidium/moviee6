@@ -57,17 +57,29 @@ const HomePage = () => {
       {/* Genres Section */}
       <GenreSection genres={genres} />
 
-      {/* Movie Sections */}
+      {/* Movie & TV Show Sections */}
       <div className="space-y-8 mt-8">
         <MovieSection 
-          title="Trending Now" 
+          title="Trending Movies" 
           movies={trendingMovies} 
           loading={loading}
         />
         
+        <TVShowSection
+          title="Trending TV Shows"
+          shows={trendingShows}
+          loading={loading}
+        />
+        
         <MovieSection 
-          title="Popular" 
+          title="Popular Movies" 
           movies={popularMovies} 
+          loading={loading}
+        />
+        
+        <TVShowSection
+          title="Popular TV Shows"
+          shows={popularShows}
           loading={loading}
         />
         
