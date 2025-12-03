@@ -16,6 +16,7 @@ const HomePage = () => {
   const [trendingShows, setTrendingShows] = useState([]);
   const [popularShows, setPopularShows] = useState([]);
   const [genres, setGenres] = useState([]);
+  const [animeList, setAnimeList] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
