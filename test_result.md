@@ -111,6 +111,12 @@ user_problem_statement: |
   - Users can switch between video sources
   - TV Shows integrated in home page and dedicated TV Shows page
   - Search functionality for both movies and TV shows
+  
+  NEW: Add Anime Section
+  - Add Anime section after TV Shows section on homepage
+  - Use FireAnime API for anime data
+  - Reuse existing MovieCard UI component without any design changes
+  - Display anime with Action genre
 
 backend:
   - task: "TV Show TMDB API Endpoints"
