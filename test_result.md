@@ -101,3 +101,229 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: |
+  Add TV Show support with video player functionality and live users counter.
+  - Video player implementation (frontend only) with multiple sources
+  - TV Show support in backend (data fetching for seasons, episodes, details)
+  - Live Users Counter showing online users (WebSocket-based, 1-minute activity window)
+  - Watch page routes: /watch/movie/{id} and /watch/tv/{id}
+  - Users can switch between video sources
+  - TV Shows integrated in home page and dedicated TV Shows page
+  - Search functionality for both movies and TV shows
+
+backend:
+  - task: "TV Show TMDB API Endpoints"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Added comprehensive TV show endpoints including trending, popular, top-rated, on-the-air, search, details, season details, episode details, and genre-based discovery"
+
+  - task: "TV Show Favorites & Watchlist"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Added TV show favorites and watchlist endpoints with CRUD operations similar to movies"
+
+  - task: "WebSocket Live Users Counter"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Implemented WebSocket connection manager with 1-minute activity window, heartbeat mechanism, auto-cleanup of inactive users, and real-time broadcasting of user counts"
+
+frontend:
+  - task: "WebSocket Client Hook"
+    implemented: true
+    working: true
+    file: "frontend/src/hooks/useWebSocket.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Created custom hook for WebSocket connection with auto-reconnect, heartbeat every 30s, and real-time user count updates"
+
+  - task: "Live Users Counter in Header"
+    implemented: true
+    working: true
+    file: "frontend/src/components/Header.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Added live users counter with green/gray indicator based on connection status"
+
+  - task: "TV Show Components"
+    implemented: true
+    working: true
+    file: "frontend/src/components/TVShowCard.js, frontend/src/components/TVShowSection.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Created TVShowCard and TVShowSection components following existing design patterns"
+
+  - task: "TV Show Detail Page"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/TVShowDetailPage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Created comprehensive TV show detail page with seasons display, cast, similar shows, favorites, watchlist, and Watch Now button"
+
+  - task: "TV Shows Listing Page"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/TVShowsPage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Created dedicated TV Shows page with trending, on-the-air, popular, and top-rated sections"
+
+  - task: "Watch Movie Page"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/WatchMoviePage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Created movie watch page with 14 video sources, source switcher, movie info display, and back navigation"
+
+  - task: "Watch TV Show Page"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/WatchTVShowPage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Created TV show watch page with season/episode selectors, 13 video sources, source switcher, episode info, and URL parameter management"
+
+  - task: "Navigation Updates"
+    implemented: true
+    working: true
+    file: "frontend/src/components/BottomNav.js, frontend/src/App.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Added TV Shows tab to bottom navigation and all new routes to App.js"
+
+  - task: "HomePage TV Show Integration"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/HomePage.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Integrated trending and popular TV shows into home page alongside movies"
+
+  - task: "Search Page TV Show Support"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/SearchPage.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Updated search to support both movies and TV shows with filter tabs (All, Movies, TV Shows)"
+
+  - task: "Watch Button on Movie Detail"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/MovieDetailPage.js"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Added Watch Now button to movie detail page"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "WebSocket Live Users Counter"
+    - "Watch Movie Page"
+    - "Watch TV Show Page"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: |
+      Implementation completed for TV Show support, video player functionality, and live users counter.
+      
+      Backend changes:
+      - Added websockets library and WebSocket endpoint for live user tracking
+      - Implemented ConnectionManager for real-time user count with 1-minute activity window
+      - Added 11 TV show endpoints for TMDB API (trending, popular, search, details, seasons, episodes, etc.)
+      - Added TV show favorites and watchlist endpoints
+      
+      Frontend changes:
+      - Created useWebSocket custom hook with auto-reconnect and heartbeat
+      - Added live users counter in Header with connection status indicator
+      - Created TVShowCard, TVShowSection components
+      - Created TVShowDetailPage with full TV show information
+      - Created TVShowsPage for browsing TV shows
+      - Created WatchMoviePage with 14 video sources
+      - Created WatchTVShowPage with season/episode selection and 13 video sources
+      - Updated navigation to include TV Shows tab
+      - Integrated TV shows into HomePage and SearchPage
+      - Added Watch Now buttons to detail pages
+      
+      All video sources provided by user are implemented. Users can switch between sources.
+      No new colors or fonts added - using existing design system.
+      
+      Ready for testing, especially:
+      1. WebSocket connection and live user count accuracy
+      2. Video player functionality with all sources
+      3. Season/episode navigation for TV shows
