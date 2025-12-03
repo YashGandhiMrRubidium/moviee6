@@ -293,6 +293,9 @@ frontend:
       - working: "NA"
         agent: "main"
         comment: "Created AnimeSection component that reuses MovieCard with data transformation for FireAnime API format. Handles poster URLs from FireAnime CDN."
+      - working: "NA"
+        agent: "main"
+        comment: "Fixed frontend service startup issue - installed missing node_modules dependencies. Frontend now running on port 3000. Ready for UI testing."
 
   - task: "MovieCard Anime Support"
     implemented: true
@@ -305,6 +308,9 @@ frontend:
       - working: "NA"
         agent: "main"
         comment: "Extended MovieCard to support anime posters with _is_anime flag. Maintains exact same UI/design for both movies and anime."
+      - working: "NA"
+        agent: "main"
+        comment: "Frontend service now running. MovieCard anime support ready for testing."
 
   - task: "HomePage Anime Integration"
     implemented: true
@@ -317,6 +323,9 @@ frontend:
       - working: "NA"
         agent: "main"
         comment: "Added Anime section to HomePage after TV Shows sections. Fetches Action genre anime from FireAnime API."
+      - working: "NA"
+        agent: "main"
+        comment: "Frontend and backend services both running correctly. Homepage loads successfully with anime integration ready for UI testing."
 
   - task: "Search Page TV Show Support"
     implemented: true
