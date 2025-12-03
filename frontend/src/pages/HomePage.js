@@ -45,7 +45,7 @@ const HomePage = () => {
       setTrendingShows(trendingTV.data.results || []);
       setPopularShows(popularTV.data.results || []);
       setGenres(genreList.data.genres || []);
-      setAnimeList(animeData.data?.data || []);
+      setAnimeList(animeData.data.data || []);
       setLoading(false);
     } catch (error) {
       console.error('Error fetching data:', error);
