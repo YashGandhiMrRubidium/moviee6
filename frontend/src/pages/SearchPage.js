@@ -33,10 +33,11 @@ const SearchPage = () => {
         clearTimeout(searchTimeoutRef.current);
       }
       searchTimeoutRef.current = setTimeout(() => {
-        searchMovies(1, query);
+        searchContent(1, query);
       }, 500);
     } else if (!query.trim()) {
       setMovies([]);
+      setTvShows([]);
       setHasMore(false);
     }
 
@@ -45,35 +46,48 @@ const SearchPage = () => {
         clearTimeout(searchTimeoutRef.current);
       }
     };
-  }, [query]);
+  }, [query, searchType]);
 
-  const searchMovies = async (pageNum, searchQuery) => {
+  const searchContent = async (pageNum, searchQuery) => {
     if (!searchQuery.trim()) return;
 
     setLoading(true);
     try {
-      const response = await axios.get(`${API}/movies/search`, {
-        params: { query: searchQuery, page: pageNum }
-      });
-      
-      const newMovies = response.data.results || [];
-      if (pageNum === 1) {
-        setMovies(newMovies);
-      } else {
-        setMovies(prev => [...prev, ...newMovies]);
+      if (searchType === 'all' || searchType === 'movies') {
+        const movieResponse = await axios.get(`${API}/movies/search`, {
+          params: { query: searchQuery, page: pageNum }
+        });
+        const newMovies = movieResponse.data.results || [];
+        if (pageNum === 1) {
+          setMovies(newMovies);
+        } else {
+          setMovies(prev => [...prev, ...newMovies]);
+        }
+      }
+
+      if (searchType === 'all' || searchType === 'tv') {
+        const tvResponse = await axios.get(`${API}/tv/search`, {
+          params: { query: searchQuery, page: pageNum }
+        });
+        const newShows = tvResponse.data.results || [];
+        if (pageNum === 1) {
+          setTvShows(newShows);
+        } else {
+          setTvShows(prev => [...prev, ...newShows]);
+        }
       }
       
       setPage(pageNum);
-      setHasMore(response.data.page < response.data.total_pages);
+      setHasMore(false); // Simplified for now
     } catch (error) {
-      console.error('Error searching movies:', error);
+      console.error('Error searching content:', error);
     }
     setLoading(false);
   };
 
   const loadMore = () => {
     if (!loading && hasMore) {
-      searchMovies(page + 1, query);
+      searchContent(page + 1, query);
     }
   };
 
