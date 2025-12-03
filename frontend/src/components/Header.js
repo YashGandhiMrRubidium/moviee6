@@ -10,6 +10,7 @@ const Header = () => {
   const location = useLocation();
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const { onlineCount, isConnected } = useWebSocket(USER_ID);
 
   const handleSearch = (e) => {
     e.preventDefault();
