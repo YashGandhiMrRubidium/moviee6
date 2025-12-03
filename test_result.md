@@ -157,15 +157,18 @@ backend:
 
   - task: "Anime API Endpoints (FireAnime)"
     implemented: true
-    working: "NA"
+    working: true
     file: "backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Added anime API endpoints using FireAnime API: /anime/sliders, /anime/search, /anime/genres, /anime/genre, /anime/calendars, /anime/details. Endpoints tested successfully with curl."
+      - working: true
+        agent: "testing"
+        comment: "All 6 anime endpoints tested and working correctly. GET /api/anime/sliders returns featured anime with proper data structure. GET /api/anime/search?q=naruto returns search results. GET /api/anime/genres returns genre list. GET /api/anime/genre?genere=Action&page=1 returns Action anime. GET /api/anime/calendars returns upcoming releases. GET /api/anime/details?slug=naruto-shippuden returns anime details. All endpoints return 200 status and proper FireAnime API data format."
 
 frontend:
   - task: "WebSocket Client Hook"
