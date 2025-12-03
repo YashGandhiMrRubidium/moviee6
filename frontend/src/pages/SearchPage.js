@@ -14,6 +14,8 @@ const SearchPage = () => {
   const initialQuery = searchParams.get('q') || '';
   const [query, setQuery] = useState(initialQuery);
   const [movies, setMovies] = useState([]);
+  const [tvShows, setTvShows] = useState([]);
+  const [searchType, setSearchType] = useState('all'); // 'all', 'movies', 'tv'
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
