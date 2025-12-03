@@ -158,7 +158,7 @@ const SearchPage = () => {
         </div>
 
         {/* Results */}
-        {loading && movies.length === 0 ? (
+        {loading && movies.length === 0 && tvShows.length === 0 ? (
           <div className="movie-grid">
             {[...Array(12)].map((_, i) => (
               <div key={i} className="animate-fade-in" style={{ animationDelay: `${i * 0.05}s` }}>
@@ -168,22 +168,55 @@ const SearchPage = () => {
               </div>
             ))}
           </div>
-        ) : movies.length > 0 ? (
+        ) : (movies.length > 0 || tvShows.length > 0) ? (
           <>
             <div className="mb-4 text-gray-400 text-sm">
-              Found {movies.length} results for "{query}"
+              Found {movies.length + tvShows.length} results for "{query}"
             </div>
-            <div className="movie-grid">
-              {movies.map((movie, index) => (
-                <div 
-                  key={`${movie.id}-${index}`}
-                  className="animate-fade-in"
-                  style={{ animationDelay: `${(index % 12) * 0.05}s` }}
-                >
-                  <MovieCard movie={movie} onClick={() => navigate(`/movie/${movie.id}`)} />
+            
+            {/* Movies Section */}
+            {movies.length > 0 && (searchType === 'all' || searchType === 'movies') && (
+              <div className="mb-8">
+                {searchType === 'all' && (
+                  <h2 className="text-xl font-bold mb-4" style={{ fontFamily: 'Space Mono, monospace' }}>
+                    MOVIES
+                  </h2>
+                )}
+                <div className="movie-grid">
+                  {movies.map((movie, index) => (
+                    <div 
+                      key={`movie-${movie.id}-${index}`}
+                      className="animate-fade-in"
+                      style={{ animationDelay: `${(index % 12) * 0.05}s` }}
+                    >
+                      <MovieCard movie={movie} onClick={() => navigate(`/movie/${movie.id}`)} />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            )}
+
+            {/* TV Shows Section */}
+            {tvShows.length > 0 && (searchType === 'all' || searchType === 'tv') && (
+              <div className="mb-8">
+                {searchType === 'all' && (
+                  <h2 className="text-xl font-bold mb-4" style={{ fontFamily: 'Space Mono, monospace' }}>
+                    TV SHOWS
+                  </h2>
+                )}
+                <div className="movie-grid">
+                  {tvShows.map((show, index) => (
+                    <div 
+                      key={`tv-${show.id}-${index}`}
+                      className="animate-fade-in"
+                      style={{ animationDelay: `${(index % 12) * 0.05}s` }}
+                    >
+                      <TVShowCard show={show} onClick={() => navigate(`/tv/${show.id}`)} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             
             {hasMore && (
               <div className="flex justify-center mt-8">
@@ -201,12 +234,12 @@ const SearchPage = () => {
         ) : query.trim() ? (
           <div className="text-center py-20 text-gray-500">
             <Search size={48} className="mx-auto mb-4 opacity-30" />
-            <p>No movies found for "{query}"</p>
+            <p>No results found for "{query}"</p>
           </div>
         ) : (
           <div className="text-center py-20 text-gray-500">
             <Search size={48} className="mx-auto mb-4 opacity-30" />
-            <p>Start typing to search for movies</p>
+            <p>Start typing to search for movies & TV shows</p>
           </div>
         )}
       </div>
