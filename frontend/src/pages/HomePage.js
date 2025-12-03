@@ -12,6 +12,8 @@ const HomePage = () => {
   const [topRatedMovies, setTopRatedMovies] = useState([]);
   const [nowPlayingMovies, setNowPlayingMovies] = useState([]);
   const [upcomingMovies, setUpcomingMovies] = useState([]);
+  const [trendingShows, setTrendingShows] = useState([]);
+  const [popularShows, setPopularShows] = useState([]);
   const [genres, setGenres] = useState([]);
   const [loading, setLoading] = useState(true);
 
