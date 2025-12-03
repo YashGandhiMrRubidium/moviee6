@@ -117,6 +117,7 @@ const MovieDetailModal = ({ movieId, onClose }) => {
   return (
     <Dialog open={!!movieId} onOpenChange={onClose}>
       <DialogContent className="bg-black border-white/20 text-white max-w-6xl max-h-[95vh] p-0 overflow-hidden">
+        <DialogTitle className="sr-only">{movie?.title || 'Movie Details'}</DialogTitle>
         {loading ? (
           <div className="p-6">
             <Skeleton className="w-full h-[400px] bg-white/5 mb-4" />
