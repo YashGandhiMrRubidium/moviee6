@@ -527,6 +527,25 @@ async def get_online_count():
 # Include the router in the main app
 app.include_router(api_router)
 
+# WebSocket endpoint for live users
+@app.websocket("/ws/users/{user_id}")
+async def websocket_endpoint(websocket: WebSocket, user_id: str):
+    await manager.connect(websocket, user_id)
+    try:
+        while True:
+            data = await websocket.receive_text()
+            message = json.loads(data)
+            
+            if message.get("type") == "heartbeat":
+                manager.update_activity(user_id)
+                await manager.send_count()
+    except WebSocketDisconnect:
+        manager.disconnect(user_id)
+        await manager.send_count()
+    except Exception as e:
+        logger.error(f"WebSocket error: {e}")
+        manager.disconnect(user_id)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -541,6 +560,17 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+# Background task to broadcast user count and cleanup
+async def broadcast_user_count():
+    while True:
+        await asyncio.sleep(5)  # Broadcast every 5 seconds
+        manager.cleanup_inactive_users()
+        await manager.send_count()
+
+@app.on_event("startup")
+async def startup_event():
+    asyncio.create_task(broadcast_user_count())
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
