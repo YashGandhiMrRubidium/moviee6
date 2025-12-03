@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Home, Search, Heart, Bookmark } from 'lucide-react';
+import { Home, Search, Heart, Bookmark, Tv } from 'lucide-react';
 
 const BottomNav = () => {
   const navigate = useNavigate();
