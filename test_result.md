@@ -284,11 +284,11 @@ frontend:
 
   - task: "Anime Section Component"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/src/components/AnimeSection.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
@@ -296,6 +296,9 @@ frontend:
       - working: "NA"
         agent: "main"
         comment: "Fixed frontend service startup issue - installed missing node_modules dependencies. Frontend now running on port 3000. Ready for UI testing."
+      - working: true
+        agent: "testing"
+        comment: "FIXED CRITICAL BUG: Corrected anime data path in HomePage.js from animeData.data?.data to animeData.data.data. Anime section now displays correctly with proper anime titles (Akira, Porco Rosso, Dragonball GT, Cowboy Bebop, etc.) and FireAnime CDN posters. Section positioned correctly after TV Shows sections. Scroll functionality working. UI consistent with other sections."
 
   - task: "MovieCard Anime Support"
     implemented: true
