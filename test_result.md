@@ -155,6 +155,18 @@ backend:
         agent: "main"
         comment: "Implemented WebSocket connection manager with 1-minute activity window, heartbeat mechanism, auto-cleanup of inactive users, and real-time broadcasting of user counts"
 
+  - task: "Anime API Endpoints (FireAnime)"
+    implemented: true
+    working: "NA"
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Added anime API endpoints using FireAnime API: /anime/sliders, /anime/search, /anime/genres, /anime/genre, /anime/calendars, /anime/details. Endpoints tested successfully with curl."
+
 frontend:
   - task: "WebSocket Client Hook"
     implemented: true
