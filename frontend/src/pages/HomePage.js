@@ -87,6 +87,12 @@ const HomePage = () => {
           loading={loading}
         />
         
+        <AnimeSection
+          title="Anime"
+          animes={animeList}
+          loading={loading}
+        />
+        
         <MovieSection 
           title="Top Rated" 
           movies={topRatedMovies} 
