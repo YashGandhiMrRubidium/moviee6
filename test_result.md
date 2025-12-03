@@ -377,6 +377,31 @@ agent_communication:
       
       All video sources provided by user are implemented. Users can switch between sources.
       No new colors or fonts added - using existing design system.
+
+  - agent: "main"
+    message: |
+      NEW FEATURE: Anime Section Implementation Complete
+      
+      Backend changes:
+      - Added 6 FireAnime API endpoints:
+        * /api/anime/sliders - Featured anime
+        * /api/anime/search - Search by title
+        * /api/anime/genres - Get genre list
+        * /api/anime/genre - Get anime by genre
+        * /api/anime/calendars - Upcoming releases
+        * /api/anime/details - Anime details by slug
+      - All endpoints tested with curl and working correctly
+      - Endpoints properly registered before app.include_router()
+      
+      Frontend changes:
+      - Created AnimeSection component that reuses MovieCard UI
+      - Extended MovieCard to support anime posters via _is_anime flag
+      - Added anime data transformation to map FireAnime API format to MovieCard props
+      - Integrated Anime section into HomePage AFTER TV Shows sections
+      - Fetches Action genre anime to populate the section
+      - Maintains exact same design - no UI/font/color changes
+      
+      Ready for testing. The Anime section should appear on homepage after TV Shows.
       
       Ready for testing, especially:
       1. WebSocket connection and live user count accuracy
