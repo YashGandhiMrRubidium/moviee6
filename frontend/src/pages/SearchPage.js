@@ -101,11 +101,11 @@ const SearchPage = () => {
           </h1>
           
           {/* Search Input */}
-          <div className="relative">
+          <div className="relative mb-4">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
             <Input
               type="text"
-              placeholder="Search for movies..."
+              placeholder="Search for movies & TV shows..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="w-full pl-12 pr-12 py-6 bg-white/5 border-white/10 text-white placeholder:text-gray-500 rounded-2xl focus:border-white/30 focus:ring-2 focus:ring-white/20 transition-all duration-300"
@@ -120,6 +120,40 @@ const SearchPage = () => {
                 <X size={20} />
               </button>
             )}
+          </div>
+
+          {/* Filter Tabs */}
+          <div className="flex gap-2">
+            <button
+              onClick={() => setSearchType('all')}
+              className={`px-4 py-2 rounded-full text-sm transition-all duration-300 ${
+                searchType === 'all'
+                  ? 'bg-white/20 border border-white/30'
+                  : 'glass-effect hover:bg-white/10 border border-white/10'
+              }`}
+            >
+              All
+            </button>
+            <button
+              onClick={() => setSearchType('movies')}
+              className={`px-4 py-2 rounded-full text-sm transition-all duration-300 ${
+                searchType === 'movies'
+                  ? 'bg-white/20 border border-white/30'
+                  : 'glass-effect hover:bg-white/10 border border-white/10'
+              }`}
+            >
+              Movies
+            </button>
+            <button
+              onClick={() => setSearchType('tv')}
+              className={`px-4 py-2 rounded-full text-sm transition-all duration-300 ${
+                searchType === 'tv'
+                  ? 'bg-white/20 border border-white/30'
+                  : 'glass-effect hover:bg-white/10 border border-white/10'
+              }`}
+            >
+              TV Shows
+            </button>
           </div>
         </div>
 
