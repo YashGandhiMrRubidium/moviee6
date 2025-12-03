@@ -258,6 +258,7 @@ def main():
     tester.test_tmdb_endpoints()
     tester.test_favorites_endpoints()
     tester.test_watchlist_endpoints()
+    tester.test_anime_endpoints()  # Add anime tests
     
     # Print final results
     print("\n" + "="*60)
