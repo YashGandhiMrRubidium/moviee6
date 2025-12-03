@@ -37,10 +37,14 @@ function App() {
         
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/tv-shows" element={<TVShowsPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="/watchlist" element={<WatchlistPage />} />
           <Route path="/movie/:id" element={<MovieDetailPage />} />
+          <Route path="/tv/:id" element={<TVShowDetailPage />} />
+          <Route path="/watch/movie/:id" element={<WatchMoviePage />} />
+          <Route path="/watch/tv/:id" element={<WatchTVShowPage />} />
           <Route path="/genre/:id" element={<GenrePage />} />
         </Routes>
         
