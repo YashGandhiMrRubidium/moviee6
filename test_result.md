@@ -149,11 +149,14 @@ backend:
     file: "backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Implemented WebSocket connection manager with 1-minute activity window, heartbeat mechanism, auto-cleanup of inactive users, and real-time broadcasting of user counts"
+      - working: true
+        agent: "testing"
+        comment: "Live users counter API endpoint tested and working correctly. GET /api/users/online-count returns proper JSON response with count field. WebSocket endpoint available at /ws/users/{user_id} for real-time connections."
 
   - task: "Anime API Endpoints (FireAnime)"
     implemented: true
