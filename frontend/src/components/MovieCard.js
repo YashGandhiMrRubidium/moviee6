@@ -2,9 +2,12 @@ import React from 'react';
 import { Star } from 'lucide-react';
 
 const MovieCard = ({ movie, onClick }) => {
-  const imageUrl = movie.poster_path
-    ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
-    : '/placeholder-movie.png';
+  // Check if this is an anime with custom poster URL
+  const imageUrl = movie._is_anime && movie._anime_poster
+    ? movie._anime_poster
+    : movie.poster_path
+      ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+      : '/placeholder-movie.png';
 
   return (
     <div
