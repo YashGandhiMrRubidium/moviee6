@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Search, X } from 'lucide-react';
+import { Search, X, Users } from 'lucide-react';
 import { Input } from './ui/input';
+import { useWebSocket } from '../hooks/useWebSocket';
+import { USER_ID } from '../App';
 
 const Header = () => {
   const navigate = useNavigate();
