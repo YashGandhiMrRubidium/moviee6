@@ -4,6 +4,7 @@ import { API } from '../App';
 import HeroSlider from '../components/HeroSlider';
 import MovieSection from '../components/MovieSection';
 import TVShowSection from '../components/TVShowSection';
+import AnimeSection from '../components/AnimeSection';
 import GenreSection from '../components/GenreSection';
 
 const HomePage = () => {
