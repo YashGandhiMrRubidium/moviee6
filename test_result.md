@@ -320,11 +320,11 @@ frontend:
 
   - task: "HomePage Anime Integration"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/src/pages/HomePage.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
@@ -332,6 +332,9 @@ frontend:
       - working: "NA"
         agent: "main"
         comment: "Frontend and backend services both running correctly. Homepage loads successfully with anime integration ready for UI testing."
+      - working: true
+        agent: "testing"
+        comment: "FIXED CRITICAL BUG: Corrected anime data extraction in fetchAllData function. Anime section now properly integrated on homepage after TV Shows sections. Displays Action genre anime from FireAnime API. Section order verified: Genres -> Trending Movies -> Trending TV Shows -> Popular Movies -> Popular TV Shows -> Anime -> Top Rated -> Now Playing -> Coming Soon."
 
   - task: "Search Page TV Show Support"
     implemented: true
