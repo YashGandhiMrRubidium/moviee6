@@ -350,7 +350,6 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Anime API Endpoints (FireAnime)"
     - "Anime Section Component"
     - "MovieCard Anime Support"
     - "HomePage Anime Integration"
