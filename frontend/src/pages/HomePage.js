@@ -25,7 +25,7 @@ const HomePage = () => {
 
   const fetchAllData = async () => {
     try {
-      const [trending, popular, topRated, nowPlaying, upcoming, genreList, trendingTV, popularTV] = await Promise.all([
+      const [trending, popular, topRated, nowPlaying, upcoming, genreList, trendingTV, popularTV, animeData] = await Promise.all([
         axios.get(`${API}/movies/trending`),
         axios.get(`${API}/movies/popular`),
         axios.get(`${API}/movies/top-rated`),
@@ -33,7 +33,8 @@ const HomePage = () => {
         axios.get(`${API}/movies/upcoming`),
         axios.get(`${API}/genres`),
         axios.get(`${API}/tv/trending`),
-        axios.get(`${API}/tv/popular`)
+        axios.get(`${API}/tv/popular`),
+        axios.get(`${API}/anime/genres`)
       ]);
 
       setTrendingMovies(trending.data.results || []);
@@ -44,6 +45,7 @@ const HomePage = () => {
       setTrendingShows(trendingTV.data.results || []);
       setPopularShows(popularTV.data.results || []);
       setGenres(genreList.data.genres || []);
+      setAnimeList(animeData.data?.data || []);
       setLoading(false);
     } catch (error) {
       console.error('Error fetching data:', error);
